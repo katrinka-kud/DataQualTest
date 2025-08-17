@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Мои наборы данных</h2>
+<ul>
+    {% for dataset in datasets %}
+    <li>{{ dataset.name }} - загружен {{ dataset.upload_date }}</li>
+    {% empty %}
+    <li>Наборы данных отсутствуют.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

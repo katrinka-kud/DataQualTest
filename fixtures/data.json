@@ -1,0 +1,68 @@
+[
+{
+  "model": "data_analysis.dataset",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "name": "Продажи 2023",
+    "upload": "datasets/sales_2023_kYb8pzn.csv",
+    "upload_date": "2025-07-30T20:00:59Z",
+    "description": "Набор данных с ежемесячными продажами по регионам за 2023 год"
+  }
+},
+{
+  "model": "data_analysis.dataset",
+  "pk": 2,
+  "fields": {
+    "user": 1,
+    "name": "Отчеты по клиентам",
+    "upload": "datasets/clients_reports_zfVTLN8.xlsx",
+    "upload_date": "2025-07-30T20:13:12Z",
+    "description": "Информация о клиентах и их заказах за последние 5 лет"
+  }
+},
+{
+  "model": "data_analysis.dataset",
+  "pk": 3,
+  "fields": {
+    "user": 1,
+    "name": "Фондовый рынок август 2025",
+    "upload": "datasets/stock_data_july_2025.csv",
+    "upload_date": "2025-08-08T13:20:09Z",
+    "description": "Датасет фондового рынка на август 2025 года"
+  }
+},
+{
+  "model": "data_analysis.dataset",
+  "pk": 4,
+  "fields": {
+    "user": 1,
+    "name": "Наборы данных об автомобилях 2025",
+    "upload": "datasets/Cars_Datasets_2025.csv",
+    "upload_date": "2025-08-16T11:52:46Z",
+    "description": ""
+  }
+},
+{
+  "model": "data_analysis.dataset",
+  "pk": 5,
+  "fields": {
+    "user": 2,
+    "name": "Данные портфеля крупных государственных проектов для HMRC",
+    "upload": "datasets/HMRC_Government_Major_Projects_Portofolio_AR_Data_March_2024.xlsx",
+    "upload_date": "2025-08-17T09:21:04.985Z",
+    "description": "В рамках политики прозрачности публикации данных о крупных проектах Управление по крупным проектам (MPA) опубликовало свой первый годовой отчет. Он включает в себя набор обобщенных данных о портфеле крупных проектов Правительства, ходе реализации и будущих приоритетах. Кроме того, каждое ведомство опубликовало подробную информацию о своем портфеле крупных государственных проектов (GMPP). Это включает в себя рейтинг MPA RAG, ключевые данные по проекту, включая финансовую информацию (стоимость всего жизненного цикла, годовой бюджет и прогнозируемые расходы) и график. Эти данные просрочены на шесть месяцев и будут обновляться каждые двенадцать месяцев."
+  }
+},
+{
+  "model": "data_analysis.dataset",
+  "pk": 7,
+  "fields": {
+    "user": 1,
+    "name": "Test",
+    "upload": "datasets/Test.xlsx",
+    "upload_date": "2025-08-17T09:59:09.858Z",
+    "description": "test test"
+  }
+}
+]

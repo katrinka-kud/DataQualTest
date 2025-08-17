@@ -1,0 +1,472 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="jumbotron-metal">
+  <style>
+    /* Контейнер jumbotron */
+    .jumbotron-metal {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      border: 1px solid rgba(255,255,255,0.03);
+      color: #eef0f2;
+    }
+
+    /* Анимированный фон: плавно меняющийся градиент */
+    .jumbotron-metal::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(120deg, #2f2f2f 0%, #3f3f3f 30%, #495459 60%, #37393b 100%);
+      filter: saturate(0.95) contrast(1.02);
+      opacity: 0.98;
+      transform: scale(1.05);
+      animation: gradientShift 14s ease-in-out infinite;
+      background-size: 300% 300%;
+      border-radius: 12px;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Содержимое поверх фона */
+    .jumbotron-metal .content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .jumbotron-metal .row { align-items: center; }
+
+    .jumbotron-metal .img-avatar {
+      max-height: 400px;
+      width: auto;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.04);
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    }
+
+    .jumbotron-metal .display-4 {
+      margin: 0 0 8px 0;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 2.05rem;
+      letter-spacing: -0.4px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .jumbotron-metal .display-4 .dot {
+      width:12px; height:12px; border-radius:50%;
+      background: linear-gradient(45deg,#bdbdbd,#7f7f7f);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5) inset;
+    }
+
+    .jumbotron-metal .lead {
+      color: #dfe3e6;
+      font-size: 1.02rem;
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+
+    .jumbotron-metal .badge-role {
+      display:inline-block;
+      margin-left:10px;
+      padding:6px 10px;
+      font-size:0.85rem;
+      background: linear-gradient(90deg,#9ea3a8,#6e7376);
+      color:#111;
+      border-radius:8px;
+      font-weight:700;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .jumbotron-metal .text-panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+
+    /* Бегущая строка: внешний контейнер и сама полоса */
+    .ticker-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      z-index: 3;
+      pointer-events: none; /* не мешает кликам */
+      display: flex;
+      justify-content: center;
+      padding: 6px 12px;
+    }
+
+    .ticker {
+      width: calc(100% - 48px);
+      max-width: 1200px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+    }
+
+     .ticker .ticker__move {
+      display: inline-block;
+      white-space: nowrap;
+      color: #eef0f2;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.2px;
+      animation: ticker 18s linear infinite;
+      /* дублируем текст, чтобы не было пустого промежутка */
+    }
+
+    /* Ключевая анимация — движение слева направо (или направо налево при отрицательном translate) */
+    @keyframes ticker {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); } /* при дублированном контенте уходит на половину */
+    }
+
+    /* Чтобы создать бесконечную ленту — дублируем содержимое внутри .ticker__move > span */
+    .ticker .muted {
+      color: #c7c9cb;
+      margin-right: 18px;
+      font-weight: 500;
+    }
+
+     @media (max-width: 767.98px) {
+      .jumbotron-metal { padding: 16px; }
+      .jumbotron-metal .display-4 { font-size: 1.6rem; justify-content:center; text-align:center; }
+      .jumbotron-metal .lead { text-align:center; }
+      .jumbotron-metal .img-avatar { max-height: 220px; margin-bottom:12px; }
+      .jumbotron-metal .badge-role { margin-left:0; margin-top:8px; display:inline-block; }
+      .ticker { width: calc(100% - 24px); padding: 6px 10px; }
+      .ticker .ticker__move { font-size: 0.88rem; animation-duration: 14s; }
+    }
+  </style>
+
+  <div class="content">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 text-center">
+          <img src="media/photo_2025-08-16_16-06-09.jpg" alt="Фото Екатерины"
+               class="img-fluid img-avatar rounded shadow-sm"/>
+        </div>
+        <div class="col-md-8">
+          <div class="text-panel">
+            <h1 class="display-4">
+              <span class="dot" aria-hidden="true"></span>
+              Привет, меня зовут Екатерина
+              <span class="badge-role">Аналитик‑стажёр</span>
+            </h1>
+            <p class="lead mb-1">Мне 29 лет, я — начинающий аналитик. Интересуюсь статистикой, визуализацией данных и практическим применением аналитики в бизнесе.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+    <!-- Бегущая строка: дважды дублируем контент для плавного бесшовного прокручивания -->
+  <div class="ticker-wrap" aria-hidden="false">
+    <div class="ticker">
+      <div class="ticker__move" aria-hidden="true">
+        <span class="muted">Подсказка:</span>
+        Логируй преобразования данных •
+        <span style="margin:0 22px;">&nbsp;</span>
+        <!-- дубликат для бесшовной ленты -->
+        <span class="muted">Практика:</span>
+        ANOVA на реальных данных •
+        <span style="margin:0 22px;">&nbsp;</span>
+        <span class="muted">Лайфхак:</span>
+        Быстрый boxplot в 3 шага •
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="container mt-4">
+    <hr/>
+
+    <div class="instruction-card">
+        <style>
+            .instruction-card {
+              background: linear-gradient(180deg, #2f2f2f 0%, #3f3f3f 100%);
+              color: #eef0f2;
+              border-radius: 12px;
+              padding: 22px;
+              box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+              font-family: "Helvetica Neue", Arial, sans-serif;
+            }
+            .instruction-card h3 {
+              margin: 0 0 12px 0;
+              color: #ffffff;
+              font-weight: 700;
+              display:flex;
+              align-items:center;
+              gap:12px;
+            }
+            .instruction-card h3 .dot {
+              width:12px; height:12px; border-radius:50%;
+              background: linear-gradient(45deg,#bdbdbd,#7f7f7f);
+              box-shadow: 0 2px 6px rgba(0,0,0,0.5) inset;
+            }
+            .steps-ol {
+              counter-reset: step;
+              margin: 0;
+              padding-left: 0;
+              list-style: none;
+            }
+            .steps-ol li {
+              position: relative;
+              padding: 16px 16px 16px 72px;
+              margin: 12px 0;
+              background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+              border-radius: 10px;
+              border: 1px solid rgba(255,255,255,0.04);
+            }
+            .steps-ol li:before {
+              counter-increment: step;
+              content: counter(step);
+              position: absolute;
+              left: 18px;
+              top: 50%;
+              transform: translateY(-50%);
+              width: 40px;
+              height: 40px;
+              border-radius: 50%;
+              background: linear-gradient(180deg,#9ea3a8,#6e7376);
+              color: #111;
+              display:flex;
+              align-items:center;
+              justify-content:center;
+              font-weight:700;
+              box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+            }
+            .steps-ol li .muted {
+              color: #c7c9cb;
+              font-size: 0.95em;
+            }
+            .steps-ol li ul {
+              margin: 8px 0 0 0;
+              padding-left: 18px;
+              list-style: disc;
+              color: #e8e9ea;
+            }
+            .note {
+              margin-top: 14px;
+              padding: 10px 14px;
+              border-radius: 8px;
+              background: rgba(255,255,255,0.02);
+              border: 1px dashed rgba(255,255,255,0.04);
+              color: #dfe3e6;
+              font-size: 0.95em;
+            }
+            .register-badge {
+              display:inline-block;
+              background: linear-gradient(90deg,#ffd66b,#bdbdbd);
+              color:#1f1f1f;
+              padding:6px 10px;
+              border-radius:20px;
+              font-weight:700;
+              margin-left:8px;
+              box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+              font-size:0.9rem;
+            }
+            @media (max-width:576px){
+              .steps-ol li { padding-left: 60px; }
+              .steps-ol li:before { left: 12px; width:34px; height:34px; }
+            }
+        </style>
+
+        <h3><span class="dot"></span> Краткая инструкция: как провести анализ данных
+            <span class="register-badge">Обязательно: зарегистрируйтесь</span>
+        </h3>
+
+        <ol class="steps-ol">
+            <li>
+                Загрузите набор данных (CSV/Excel) в раздел "Мои наборы данных".
+                <div class="muted">Совет: файл должен содержать заголовки колонок. Числовые поля оформляйте без пробелов
+                    и символов валют.
+                </div>
+            </li>
+
+            <li>
+                Перейдите в "Доступные виды анализа" и нажмите <em>Начать анализ</em> у выбранного теста.
+                <div class="muted">Нужен доступ к аккаунту — войдите или зарегистрируйтесь, если ещё не сделали этого.
+                </div>
+            </li>
+
+            <li>
+                Выберите набор данных и укажите колонку с числовыми значениями (например, цена) и, при необходимости,
+                колонку с группировкой.
+            </li>
+
+            <li>
+                Проверьте данные: пустые или нечисловые значения будут отфильтрованы автоматически, но лучше подготовить
+                данные заранее.
+                <ul>
+                    <li>Удалите лишние символы (например, "€", ",") или используйте предобработку.</li>
+                    <li>Проверьте, что в колонках нет смешанных типов (числа и текст).</li>
+                </ul>
+            </li>
+
+            <li>
+                Запустите анализ. В результатах вы увидите:
+                <ul>
+                    <li>интерактивные графики (boxplot, heatmap и т.д.),</li>
+                    <li>результаты теста (p-value, статистики),</li>
+                    <li>интерпретацию и рекомендации (если доступны).</li>
+                </ul>
+            </li>
+
+            <li>
+                Для тестов, требующих нескольких групп (например, ANOVA), убедитесь, что в каждой группе достаточно
+                наблюдений — иначе группа будет пропущена и вы получите предупреждение.
+            </li>
+
+            <li>
+                При ошибках смотрите сообщения в интерфейсе или логи — они подскажут, какие строки не удалось привести к
+                числу.
+            </li>
+        </ol>
+
+        <div class="note">
+            Подсказка: зарегистрируйтесь, чтобы сохранять наборы данных и результаты, а также получать персональные
+            рекомендации и историю анализов.
+        </div>
+    </div>
+
+    <hr/>
+
+    <h2 class="analyses-title">Доступные виды анализа</h2>
+
+    <style>
+        .analyses-wrap {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 18px;
+          margin-top: 16px;
+        }
+        .analysis-card {
+          background: linear-gradient(180deg, #3b3b3b 0%, #2f2f2f 100%);
+          color: #e9ecef;
+          border: 1px solid rgba(255,255,255,0.04);
+          border-radius: 12px;
+          box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+          transition: transform .12s ease, box-shadow .12s ease;
+          padding: 18px;
+          width: 100%;
+        }
+        @media (min-width: 768px) {
+          .analysis-card { width: calc(33.333% - 12px); } /* three columns on md+ */
+        }
+        .analysis-card:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 14px 30px rgba(0,0,0,0.55);
+        }
+        .analysis-card .card-title {
+          font-size: 1.05rem;
+          margin: 0 0 8px 0;
+          color: #f5f7f8;
+          font-weight: 700;
+          display:flex;
+          align-items:center;
+          gap:10px;
+        }
+        .analysis-card .card-title .badge-variant {
+          background: linear-gradient(90deg,#6f6f6f,#4f4f4f);
+          color: #f2f3f4;
+          padding: 4px 8px;
+          border-radius: 999px;
+          font-size: 0.8rem;
+          font-weight:700;
+          box-shadow: inset 0 -2px 0 rgba(0,0,0,0.2);
+        }
+        .analysis-card .card-text {
+          color: #cfd3d6;
+          font-size: 0.95rem;
+          min-height: 48px;
+          margin-bottom: 12px;
+        }
+        .analysis-card .btn-cta {
+          display: inline-block;
+          background: linear-gradient(180deg,#9aa0a4,#6f7477);
+          color: #121212;
+          padding: 8px 12px;
+          border-radius: 8px;
+          text-decoration: none;
+          font-weight: 700;
+          border: 1px solid rgba(255,255,255,0.06);
+          box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+          transition: background .12s ease, transform .08s ease;
+        }
+        .analysis-card .btn-cta:hover {
+          background: linear-gradient(180deg,#bfc3c6,#8e9497);
+          transform: translateY(-2px);
+        }
+        .analyses-empty {
+          color: #d1d5d8;
+          background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+          border: 1px dashed rgba(255,255,255,0.04);
+          padding: 14px;
+          border-radius: 10px;
+        }
+
+        /* Изменённый заголовок: более тёмный цвет и лёгкая подложка для контраста */
+        .analyses-title {
+          display: inline-block;
+          color: #1f1f1f; /* более тёмный цвет текста */
+          margin-top: 22px;
+          font-weight: 800;
+          background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.85));
+          padding: 8px 14px;
+          border-radius: 8px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+          border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        @media (prefers-color-scheme: dark) {
+          /* если у пользователя тёмная тема, смягчим подложку, чтобы не контрастировать слишком резко */
+          .analyses-title {
+            color: #eef0f2;
+            background: linear-gradient(180deg, rgba(63,63,63,0.9), rgba(47,47,47,0.9));
+            border: 1px solid rgba(255,255,255,0.03);
+          }
+        }
+    </style>
+
+    <div class="analyses-wrap">
+        {% for test in available_tests %}
+        <div class="analysis-card">
+            <div class="card-title">
+                <span>{{ test.name }}</span>
+                {% if test.category %}
+                <span class="badge-variant">{{ test.category }}</span>
+                {% endif %}
+            </div>
+            <div class="card-text">{{ test.description|default:"Описание отсутствует" }}</div>
+            <a href="{% url 'data_analysis:run_analysis_select_dataset' test.id %}" class="btn-cta" role="button">
+                Начать анализ
+            </a>
+        </div>
+        {% empty %}
+        <div class="analyses-empty">Пока нет доступных видов анализа.</div>
+        {% endfor %}
+    </div>
+
+    {% endblock %}

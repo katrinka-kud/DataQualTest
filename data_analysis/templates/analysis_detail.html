@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container my-4">
+    <div class="row">
+        <div class="col-12 mb-3">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h1 class="h3">Анализ: {{ analysis.test_name }}</h1>
+                    <div class="text-muted small">ID: {{ analysis.pk }} · {{ analysis.created_at }}</div>
+                </div>
+                <div>
+                    <a class="btn btn-outline-secondary btn-sm" href="{% url 'data_analysis:datasets_list' %}">
+                        К списку наборов данных
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Левая карточка (краткая информация) -->
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Краткая информация</h5>
+                    <dl class="row mb-0">
+                        <dt class="col-5">Столбец</dt>
+                        <dd class="col-7">{{ analysis.column_name }}</dd>
+
+                        <dt class="col-5">Статистика</dt>
+                        <dd class="col-7">{{ analysis.statistic }}</dd>
+
+                        <dt class="col-5">p-value</dt>
+                        <dd class="col-7">{{ analysis.p_value }}</dd>
+
+                        <dt class="col-5">Результат</dt>
+                        <dd class="col-7">
+                            {% if analysis.result == 'статистически значимо' %}
+                            <span class="badge bg-success">{{ analysis.result }}</span>
+                            {% else %}
+                            <span class="badge bg-secondary">{{ analysis.result }}</span>
+                            {% endif %}
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <!-- Правая карточка (метаданные) -->
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Метаданные</h5>
+                    <p class="mb-1"><strong>Имя теста:</strong> {{ analysis.test_name }}</p>
+                    <p class="mb-1"><strong>Создано:</strong> {{ analysis.created_at }}</p>
+                    {% if analysis.other_stats %}
+                    <p class="mb-0"><strong>Доп. статистика доступна</strong></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Визуализация -->
+        {% if plot_data_json %}
+        <div class="col-12 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <strong>Визуализация</strong>
+                    <small class="text-muted"> (интерактивный)</small>
+                </div>
+                <div class="card-body">
+                    <canvas id="analysisChart" style="max-height:450px;"></canvas>
+                    <div id="chartFallback" class="text-muted small mt-2" style="display:none;">
+                        Не удалось отобразить график.
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Отчёт -->
+        <div class="col-12 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-header"><strong>Отчёт</strong></div>
+                <div class="card-body">
+                    {% if report_html %}
+                    <div class="report-html mb-2">{{ report_html|safe }}</div>
+                    {% else %}
+                    <pre class="mb-0">{{ analysis.report }}</pre>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Доп. статистика -->
+        {% if other_stats_parsed %}
+        <div class="col-12 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <strong>Доп. статистика</strong>
+                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#otherStatsCollapse" aria-expanded="false"
+                            aria-controls="otherStatsCollapse">
+                        Показать/скрыть
+                    </button>
+                </div>
+                <div id="otherStatsCollapse" class="collapse">
+                    <div class="card-body">
+                        <div class="small text-muted mb-2">Сформировано автоматически</div>
+                        <div class="small">{{ other_stats_parsed|safe }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div> <!-- .row -->
+</div> <!-- .container -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+
+{% if plot_data_json %}
+<script>
+    (function(){
+      try {
+        const canvasEl = document.getElementById('analysisChart');
+        if (!canvasEl) return;
+        const ctx = canvasEl.getContext('2d');
+
+        // Безопасно встраиваем JSON: используем escapejs
+        const cfg = JSON.parse('{{ plot_data_json|escapejs }}');
+
+        if (!cfg || typeof cfg !== 'object') {
+          throw new Error('plot_data_json пуст или неверного формата');
+        }
+
+        // Если передан простой объект { labels:..., datasets:... } — нормализуем в конфиг Chart.js
+        let chartConfig;
+        if (cfg.type && (cfg.data || cfg.datasets)) {
+          chartConfig = cfg; // уже полноценный конфиг {type, data, options}
+        } else if (cfg.labels && (cfg.datasets || cfg.values)) {
+          // вариативные форматы: datasets либо values
+          chartConfig = {
+            type: cfg.type || 'bar',
+            data: cfg.data || {
+              labels: cfg.labels,
+              datasets: cfg.datasets || [{ label: cfg.label || '', data: cfg.values || [] }]
+            },
+            options: cfg.options || {}
+          };
+        } else {
+          throw new Error('Неизвестный формат данных для графика');
+        }
+
+        // Инициализация Chart.js
+        new Chart(ctx, chartConfig);
+      } catch (err) {
+        console.error('Chart render error', err);
+        const fallback = document.getElementById('chartFallback');
+        if (fallback) fallback.style.display = 'block';
+      }
+    })();
+</script>
+{% endif %}
+{% endblock %}

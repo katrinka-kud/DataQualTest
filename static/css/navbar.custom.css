@@ -1,0 +1,239 @@
+/* Palette and variables (default = light-friendly values) */
+:root{
+  --bg-dark:   #2f3a3b; /* used for gradients in dark mode fallback */
+  --bg-mid:    #596064;
+  --panel:     #3b3f41;
+  --muted:     #9aa3a6;
+  --accent-w:  #e7dccf;
+  --accent-y:  #f2c94c;
+  --text-light:#f5f5f5;
+  --text-dark: #222222;
+
+  /* semantic variables used by components (change these per theme) */
+  --site-bg:            #f7f7f7;
+  --nav-bg-start:       #f1f3f4;
+  --nav-bg-end:         #e9ecef;
+  --nav-border:         rgba(0,0,0,0.06);
+  --nav-link-color:     rgba(34,34,34,0.92);
+  --nav-link-hover-bg:  rgba(0,0,0,0.02);
+  --nav-dropdown-bg:    linear-gradient(180deg, #ffffff, #f5f6f7);
+  --nav-dropdown-border: rgba(0,0,0,0.06);
+  --control-bg:         rgba(0,0,0,0.04);
+  --control-text:       var(--text-dark);
+  --outline-focus:      rgba(242,201,76,0.12);
+  --badge-bg:           var(--accent-w);
+  --badge-color:        var(--text-dark);
+}
+
+/* Dark theme overrides */
+html[data-bs-theme="dark"] {
+  --site-bg:            #0f1314;
+  --nav-bg-start:       #596064; /* mid */
+  --nav-bg-end:         #2f3a3b; /* dark */
+  --nav-border:         rgba(255,255,255,0.03);
+  --nav-link-color:     rgba(245,245,245,0.92);
+  --nav-link-hover-bg:  rgba(255,255,255,0.03);
+  --nav-dropdown-bg:    linear-gradient(180deg, rgba(59,63,65,0.98), rgba(46,50,52,0.98));
+  --nav-dropdown-border: rgba(255,255,255,0.035);
+  --control-bg:         rgba(255,255,255,0.03);
+  --control-text:       var(--text-light);
+  --outline-focus:      rgba(242,201,76,0.12);
+  --badge-bg:           var(--accent-w);
+  --badge-color:        var(--text-dark);
+}
+
+/* Navbar base */
+.custom-navbar{
+  background: linear-gradient(180deg, var(--nav-bg-start) 0%, var(--nav-bg-end) 100%);
+  border-bottom: 1px solid var(--nav-border);
+  padding: .55rem 1rem;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+  z-index: 1030;
+}
+
+/* Brand */
+.custom-navbar .navbar-brand{
+  color: var(--accent-w);
+  font-weight: 600;
+  letter-spacing: .2px;
+  margin-right: 1rem;
+  transition: transform .18s ease, opacity .18s;
+}
+.custom-navbar .navbar-brand:hover{ transform: translateY(-2px); opacity:.95; }
+
+/* Nav links */
+.custom-navbar .nav-link{
+  color: var(--nav-link-color);
+  margin: 0 .35rem;
+  padding: .45rem .6rem;
+  border-radius: 6px;
+  transition: background .18s ease, color .18s ease, transform .12s;
+  font-weight: 500;
+}
+.custom-navbar .nav-link:hover{
+  background: var(--nav-link-hover-bg);
+  transform: translateY(-2px);
+  color: var(--control-text);
+}
+
+/* Active / focus */
+.custom-navbar .nav-link.active,
+.custom-navbar .nav-link:focus{
+  background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  box-shadow: 0 4px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.02);
+  outline: none;
+}
+
+/* Dropdown styling */
+.custom-navbar .dropdown-menu{
+  background: var(--nav-dropdown-bg);
+  border: 1px solid var(--nav-dropdown-border);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+  padding: .4rem;
+  border-radius: 8px;
+  min-width: 200px;
+  transform-origin: top right;
+  transition: transform .18s cubic-bezier(.2,.9,.2,1), opacity .18s;
+}
+.custom-navbar .dropdown-item{
+  color: var(--control-text);
+  padding: .55rem .9rem;
+  border-radius: 6px;
+  background: transparent;
+}
+.custom-navbar .dropdown-item:hover{
+  background: rgba(242,201,76,0.12);
+  color: var(--text-dark);
+}
+
+/* Toggler / burger */
+.navbar-toggler{
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  transition: background .15s, transform .18s;
+}
+.navbar-toggler:focus{ box-shadow: 0 0 03px var(--outline-focus); }
+
+/* Search */
+.search-wrap { align-items:center; }
+.search-input{
+  display:flex;
+  background: var(--control-bg);
+  border-radius: 20px;
+  padding: 4px;
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: box-shadow .18s, transform .12s;
+}
+.search-input:focus-within{
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45), 0 0 0 3px var(--outline-focus);
+  transform: translateY(-1px);
+}
+.search-input .form-control{
+  background: transparent;
+  border: none;
+  color: var(--control-text);
+  width: 200px;
+  padding: .45rem .6rem;
+  box-shadow: none;
+}
+.search-input .form-control::placeholder{ color: rgba(255,255,255,0.45); }
+.search-btn{
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--control-text);
+  margin-right: 2px;
+  margin-left: 6px;
+  padding: .35rem .6rem;
+  border-radius: 14px;
+}
+.search-btn:hover{
+  background: rgba(242,201,76,0.14);
+  color: var(--text-dark);
+  border-color: rgba(242,201,76,0.22);
+}
+
+/* Theme switcher buttons (small group) */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+}
+.theme-toggle .btn {
+  padding: .25rem .5rem;
+  font-size: .8rem;
+  border-radius: 6px;
+}
+.theme-toggle .btn.active {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+/* Ensure outline contrast works in both themes */
+.btn-outline-light {
+  color: var(--control-text);
+  border-color: rgba(255,255,255,0.08);
+}
+html[data-bs-theme="dark"] .btn-outline-light {
+  color: var(--control-text);
+}
+
+/* Small screens: full width collapse, nice spacing */
+@media (max-width: 767.98px){
+  .custom-navbar{ padding: .6rem; }
+  .collapse.navbar-collapse{
+    background: linear-gradient(180deg, rgba(41,46,47,0.98), rgba(33,37,38,0.98));
+    margin-top: .6rem;
+    border-radius: 8px;
+    padding: .6rem;
+  }
+  .navbar-nav{ flex-direction: column; }
+  .nav-item{ width:100%; }
+  .nav-link{ width:100%; padding: .6rem .8rem; margin: .15rem 0; }
+  .search-input .form-control{ width: 100%; }
+}
+
+/* small animated dropdown show */
+.dropdown.show .dropdown-menu{
+  transform: translateY(6px) scale(.995);
+  opacity: 1;
+}
+
+/* accessibility: visible focus */
+.nav-link:focus, .dropdown-item:focus, .search-btn:focus{
+  outline: 3px solid var(--outline-focus);
+  outline-offset: 2px;
+}
+
+/* ensure good contrast for badges/important labels */
+.badge-custom{
+  background: var(--badge-bg);
+  color: var(--badge-color);
+  font-weight:600;
+  border-radius: 999px;
+  padding: .25rem .55rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce){
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Optional: small helper for placing the suggestion box (AJAX search) */
+.nav-search-suggest {
+  background: var(--nav-dropdown-bg);
+  border: 1px solid var(--nav-dropdown-border);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  padding: 6px;
+  color: var(--control-text);
+  max-height: 320px;
+  overflow: auto;
+}
+
+/* Prevent default browser autofill styling from breaking the theme */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--control-text) !important;
+  box-shadow: 0 0 0px 1000px transparent inset !important;
+}

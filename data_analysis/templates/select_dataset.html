@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="jumbotron bg-secondary text-white text-center">
+    <h1>Выбор набора данных для анализа: {{ test.name }}</h1>
+
+    {% if datasets %}
+    <form method="post" action="{% url 'data_analysis:run_analysis_select_dataset' test_code=test.code_name %}">
+        {% csrf_token %}
+        <label for="dataset">Выберите набор данных:</label>
+        <select name="dataset_id" id="dataset" required>
+            <option value="" disabled selected>-- Выберите набор данных --</option>
+            {% for dataset in datasets %}
+            <option value="{{ dataset.id }}">{{ dataset.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">Начать анализ</button>
+    </form>
+    {% else %}
+    <p>Наборы данных не найдены.</p>
+    {% endif %}
+</div>
+{% endblock %}

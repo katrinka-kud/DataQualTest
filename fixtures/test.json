@@ -1,0 +1,35 @@
+[
+{
+  "model": "data_analysis.testtemplate",
+  "pk": 1,
+  "fields": {
+    "name": "Двухвыборочный t-тест",
+    "description": "Проверяет разницу средних между двумя независимыми группами",
+    "parameters": null,
+    "created_at": "2025-08-06T10:53:12.391Z",
+    "code_name": "t-test"
+  }
+},
+{
+  "model": "data_analysis.testtemplate",
+  "pk": 2,
+  "fields": {
+    "name": "Однофакторный ANOVA",
+    "description": "Определяет различия средних в трёх и более группах по одному фактору",
+    "parameters": null,
+    "created_at": "2025-08-06T10:53:27.512Z",
+    "code_name": "anova-oneway"
+  }
+},
+{
+  "model": "data_analysis.testtemplate",
+  "pk": 3,
+  "fields": {
+    "name": "Хи-квадрат тест независимости",
+    "description": "Проверяет связь между двумя категориальными переменными",
+    "parameters": null,
+    "created_at": "2025-08-06T10:53:44.325Z",
+    "code_name": "chi-square"
+  }
+}
+]
